@@ -2,17 +2,82 @@
 {% block title %}{{ part.title }} | Twilight Saga Created by Rehan Kolarkar{% endblock %}
 
 {% block content %}
-<section class="section-wrap">
-    <article class="single-part-cinema" style="--part-accent: {{ part.color }};">
+<section class="section-wrap chapter-detail-wrap" style="--part-accent: {{ part.color }};">
+    <div class="chapter-breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/saga">All Chapters</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ part.nav_label }}</span>
+    </div>
+
+    <article class="single-part-cinema reveal-on-scroll" style="--part-accent: {{ part.color }};">
         <div class="single-part-poster">
-            <img src="/{{ part.image }}" alt="{{ part.title }}">
+            <img src="/{{ part.image }}" alt="{{ part.title }} movie poster">
         </div>
+
         <div class="single-part-body">
-            <span class="part-pill">{{ part.part_label }}</span>
-            <h1 class="part-movie-title">{{ part.title }}</h1>
-            <p class="part-tagline">“{{ part.tagline }}”</p>
+            <div class="chapter-badges">
+                <span class="part-pill">{{ part.part_label }}</span>
+                <span class="part-runtime">{{ part.runtime }}</span>
+            </div>
+
+            <h1 class="part-movie-title gothic-part-title" data-part="{{ part.slug }}">{{ part.title }}</h1>
+            <blockquote class="part-tagline">“{{ part.tagline }}”</blockquote>
             <p class="saga-story">{{ part.short_story }}</p>
+
+            <div class="chapter-meta-grid">
+                <div class="meta-box">
+                    <span class="meta-label">Director</span>
+                    <span class="meta-value">{{ part.director }}</span>
+                </div>
+                <div class="meta-box">
+                    <span class="meta-label">Setting</span>
+                    <span class="meta-value">{{ part.setting }}</span>
+                </div>
+                <div class="meta-box">
+                    <span class="meta-label">Signature Track</span>
+                    <span class="meta-value">{{ part.soundtrack }}</span>
+                </div>
+            </div>
+
+            {% if part.moments %}
+            <div class="chapter-moments">
+                <h2 class="moments-heading">Key Moments</h2>
+                <ul class="moments-list">
+                    {% for moment in part.moments %}
+                    <li>{{ moment }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
         </div>
     </article>
+
+    <nav class="chapter-pager" aria-label="Chapter Navigation" style="--part-accent: {{ part.color }};">
+        {% if prev_part %}
+        <a href="/part/{{ prev_part.slug }}" class="pager-btn">
+            <span class="pager-dir">← Previous Chapter</span>
+            <strong>{{ prev_part.nav_label }}</strong>
+        </a>
+        {% else %}
+        <a href="/saga" class="pager-btn">
+            <span class="pager-dir">← Overview</span>
+            <strong>All Five Chapters</strong>
+        </a>
+        {% endif %}
+
+        {% if next_part %}
+        <a href="/part/{{ next_part.slug }}" class="pager-btn pager-next">
+            <span class="pager-dir">Next Chapter →</span>
+            <strong>{{ next_part.nav_label }}</strong>
+        </a>
+        {% else %}
+        <a href="/quiz" class="pager-btn pager-next">
+            <span class="pager-dir">Test Your Lore →</span>
+            <strong>Take the Saga Quiz</strong>
+        </a>
+        {% endif %}
+    </nav>
 </section>
 {% endblock %}

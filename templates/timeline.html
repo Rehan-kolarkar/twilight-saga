@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Saga Timeline | Twilight Saga Created by Rehan Kolarkar{% endblock %}
+
+{% block content %}
+<section class="section-wrap">
+    <div class="page-head reveal-on-scroll">
+        <span class="hero-kicker">FORKS → LA PUSH → VOLTERRA → FROZEN CLEARING</span>
+        <h1>The Twilight Saga Timeline</h1>
+        <p>Follow the chronological journey across all five films, from the first rainy day in Forks to the final stand.</p>
+    </div>
+
+    <div class="timeline-track">
+        {% for ev in events %}
+        <article class="timeline-item reveal-on-scroll" style="--part-accent: {{ ev.color }};">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card">
+                <div class="timeline-thumb img-frame">
+                    <img
+                        src="/{{ ev.image }}"
+                        alt="{{ ev.title }}"
+                        class="char-portrait-img"
+                        data-initials="{{ ev.location[:1] }}"
+                        loading="lazy"
+                    >
+                </div>
+                <div class="timeline-body">
+                    <div class="timeline-meta-row">
+                        <span class="part-pill">{{ ev.year }}</span>
+                        <span class="timeline-loc">{{ ev.location }}</span>
+                    </div>
+                    <h2>{{ ev.title }}</h2>
+                    <p>{{ ev.summary }}</p>
+                    <a href="/part/{{ ev.chapter_slug }}" class="pager-btn compact-btn">Open {{ ev.chapter_label }} →</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,24 +1,31 @@
 {% extends "base.html" %}
-{% block title %}All Twilight Parts & Story | Twilight Saga Created by Rehan Kolarkar{% endblock %}
+{% block title %}All Twilight Parts &amp; Story | Twilight Saga Created by Rehan Kolarkar{% endblock %}
 
 {% block content %}
 <section class="section-wrap">
-    <div class="page-head">
+    <div class="page-head reveal-on-scroll">
+        <span class="hero-kicker">THE COMPLETE TIMELINE</span>
         <h1>All Twilight Saga Parts</h1>
-        <p>Follow Bella Swan's journey across all five films in the saga.</p>
+        <p>Follow Bella Swan's journey across all five films—from rainy Forks to the final stand against the Volturi.</p>
     </div>
 
     <div class="saga-list">
         {% for item in parts %}
-        <article class="saga-row" style="--part-accent: {{ item.color }};">
-            <div class="saga-poster-box">
-                <img src="/{{ item.image }}" alt="{{ item.title }} poster" class="saga-poster">
-            </div>
+        <article class="saga-row reveal-on-scroll" style="--part-accent: {{ item.color }};">
+            <a href="/part/{{ item.slug }}" class="saga-poster-box">
+                <img src="/{{ item.image }}" alt="{{ item.title }} poster" class="saga-poster" loading="lazy">
+            </a>
             <div class="saga-story-box">
-                <span class="part-pill">{{ item.part_label }}</span>
-                <h2 class="part-movie-title">{{ item.title }}</h2>
+                <div class="chapter-badges">
+                    <span class="part-pill">{{ item.part_label }}</span>
+                    <span class="part-runtime">{{ item.runtime }} • Dir. {{ item.director }}</span>
+                </div>
+                <h2 class="part-movie-title gothic-part-title" data-part="{{ item.slug }}">{{ item.title }}</h2>
                 <p class="part-tagline">“{{ item.tagline }}”</p>
                 <p class="saga-story">{{ item.short_story }}</p>
+                <div class="saga-row-actions">
+                    <a href="/part/{{ item.slug }}" class="pager-btn compact-btn">Explore Chapter →</a>
+                </div>
             </div>
         </article>
         {% endfor %}

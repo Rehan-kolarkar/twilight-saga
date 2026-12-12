@@ -3,42 +3,51 @@
 
 {% block content %}
 <section class="section-wrap">
-    <div class="page-head">
+    <div class="page-head reveal-on-scroll">
+        <span class="hero-kicker">ALLEGIANCE SORTING</span>
         <h1>Blood or Fur</h1>
-        <p>Enter your name and answer three questions to be sorted into Vampire or Wolf.</p>
+        <p>Enter your name and answer three questions to discover your allegiance—then download your shareable crest card.</p>
     </div>
 
-    <form id="sorting-quiz-form" class="sorting-box">
+    <form id="sorting-quiz-form" class="sorting-box reveal-on-scroll">
         <div class="field-group">
             <label for="sorter-name">Your Name</label>
-            <input id="sorter-name" name="sorter_name" type="text" placeholder="Enter your name..." required>
+            <input id="sorter-name" name="sorter_name" type="text" placeholder="Enter your name..." autocomplete="name" required>
         </div>
 
         <fieldset class="quiz-q">
             <legend>1. Where do you feel most at home?</legend>
-            <label><input type="radio" name="q1" value="vampire" required> High among quiet glass-and-timber trees above the fog</label>
-            <label><input type="radio" name="q1" value="wolf"> Running wild along storm-swept beaches and forest trails</label>
+            <label class="choice-card"><input type="radio" name="q1" value="vampire" required> <span>High among quiet glass-and-timber trees above the fog</span></label>
+            <label class="choice-card"><input type="radio" name="q1" value="wolf"> <span>Running wild along storm-swept beaches and forest trails</span></label>
         </fieldset>
 
         <fieldset class="quiz-q">
             <legend>2. What drives you most in a crisis?</legend>
-            <label><input type="radio" name="q2" value="vampire" required> Calm strategy, patience, and timeless loyalty</label>
-            <label><input type="radio" name="q2" value="wolf"> Fierce instinct, heat, and protecting your pack at all costs</label>
+            <label class="choice-card"><input type="radio" name="q2" value="vampire" required> <span>Calm strategy, patience, and timeless loyalty</span></label>
+            <label class="choice-card"><input type="radio" name="q2" value="wolf"> <span>Fierce instinct, heat, and protecting your pack at all costs</span></label>
         </fieldset>
 
         <fieldset class="quiz-q">
             <legend>3. Which power calls to you?</legend>
-            <label><input type="radio" name="q3" value="vampire" required> Immortal speed, crystal stillness, or a psychic gift</label>
-            <label><input type="radio" name="q3" value="wolf"> Shifting into a giant wolf with shared pack telepathy</label>
+            <label class="choice-card"><input type="radio" name="q3" value="vampire" required> <span>Immortal speed, crystal stillness, or a psychic gift</span></label>
+            <label class="choice-card"><input type="radio" name="q3" value="wolf"> <span>Shifting into a giant wolf with shared pack telepathy</span></label>
         </fieldset>
 
-        <button type="submit" class="btn-crimson">Reveal My Nature</button>
+        <div class="form-actions">
+            <button type="submit" class="btn-crimson">Reveal My Nature</button>
+        </div>
     </form>
 
     <div id="sorting-result" class="sorting-result hidden" aria-live="polite">
+        <div id="result-crest" class="result-crest" aria-hidden="true"></div>
         <span id="result-badge" class="badge-amber"></span>
         <h2 id="result-heading"></h2>
         <p id="result-description"></p>
+        <div class="result-actions">
+            <button type="button" id="download-sort-card-btn" class="btn-crimson">Download Crest Card (PNG)</button>
+            <button type="button" id="sort-again-btn" class="pager-btn compact-btn">Sort Again</button>
+            <a href="/quiz" class="pager-btn compact-btn">Take Saga Quiz →</a>
+        </div>
     </div>
 </section>
 {% endblock %}

@@ -6,58 +6,97 @@
     <div class="cinema-hero-overlay">
         <span class="hero-kicker">WELCOME TO THE</span>
         <h1 class="cinema-display-title cinema-motion-title">TWILIGHT<br>SAGA</h1>
-        <p class="hero-pillars">SHADOW   •   FATE   •   ETERNITY</p>
+        <p class="hero-pillars">SHADOW &nbsp; • &nbsp; FATE &nbsp; • &nbsp; ETERNITY</p>
         <p class="cinema-display-sub">
             A journey through the mist of Forks, into ancient vampire covens and the Quileute coastline where loyalty and choice define everything.
         </p>
         <div class="hero-actions">
-            <a href="#explore-saga" class="gate-outline-btn">Explore Below</a>
+            <a href="#explore-saga" class="gate-outline-btn">Explore The Archive</a>
+            <a href="/timeline" class="hero-ghost-btn">Forks → Volterra Timeline →</a>
         </div>
     </div>
 </section>
 
 <section id="explore-saga" class="section-wrap">
-    <div class="page-head">
+    <div class="page-head reveal-on-scroll">
         <span class="hero-kicker">ENTER THE ARCHIVE</span>
         <h2>Explore The Saga</h2>
-        <p>Step into the world of Forks, meet the covens and pack, or test your instincts.</p>
+        <p>Step into the world of Forks, meet 24 iconic characters across every faction, explore 8 places, or test your lore.</p>
     </div>
 
     <div class="hub-grid">
-        <a href="/characters" class="hub-card">
-            <span class="hub-tag">OLYMPIC COVEN • PACK • VOLTURI</span>
+        <a href="/characters" class="hub-card reveal-on-scroll">
+            <div class="hub-card-top">
+                <span class="hub-tag">24 CHARACTERS • ALL FACTIONS</span>
+                <span class="hub-index">01</span>
+            </div>
             <h3>Characters</h3>
-            <p>Explore Edward, Bella, Jacob, Alice, Carlisle, and Aro with full character dossiers.</p>
+            <p>Explore the Olympic Coven, all 8 Quileute Wolves, the 3 Volturi Kings, Charlie &amp; Renée, and more.</p>
+            <span class="hub-cta">Open Dossiers →</span>
         </a>
 
-        <a href="/places" class="hub-card">
-            <span class="hub-tag">FORKS • LA PUSH • VOLTERRA</span>
+        <a href="/wolf-pack" class="hub-card reveal-on-scroll">
+            <div class="hub-card-top">
+                <span class="hub-tag">8 QUILEUTE SHAPE-SHIFTERS</span>
+                <span class="hub-index">02</span>
+            </div>
+            <h3>Quileute Wolf Pack</h3>
+            <p>Meet Jacob, Sam, Seth, Leah, Paul, Embry, Quil, and Jared—the guardians of the La Push treaty line.</p>
+            <span class="hub-cta">Meet The Pack →</span>
+        </a>
+
+        <a href="/places" class="hub-card reveal-on-scroll">
+            <div class="hub-card-top">
+                <span class="hub-tag">8 ICONIC LOCATIONS</span>
+                <span class="hub-index">03</span>
+            </div>
             <h3>Iconic Places</h3>
-            <p>Visit the rain-soaked forests, treaty beaches, Cullen sanctuary, and ancient Italian halls.</p>
+            <p>Visit Forks, Forks High, the Sunlit Meadow, La Push, the Cullen House, Volterra, Isle Esme, and the Snowfield.</p>
+            <span class="hub-cta">Explore Locations →</span>
         </a>
 
-        <a href="/thunderball" class="hub-card">
-            <span class="hub-tag">STORM CLEARING MATCH</span>
+        <a href="/timeline" class="hub-card reveal-on-scroll">
+            <div class="hub-card-top">
+                <span class="hub-tag">2008 – 2012 STORY MAP</span>
+                <span class="hub-index">04</span>
+            </div>
+            <h3>Saga Timeline</h3>
+            <p>Trace every turning point from Bella's arrival in Forks to the final snowbound stand against the Volturi.</p>
+            <span class="hub-cta">Follow The Journey →</span>
+        </a>
+
+        <a href="/thunderball" class="hub-card reveal-on-scroll">
+            <div class="hub-card-top">
+                <span class="hub-tag">STORM CLEARING MATCH</span>
+                <span class="hub-index">05</span>
+            </div>
             <h3>Thunderball</h3>
-            <p>Watch the Cullens take the field at vampire speed under rolling thunder.</p>
+            <p>Watch the Cullens take the field at vampire speed under rolling Olympic Peninsula thunder.</p>
+            <span class="hub-cta">Watch Scene →</span>
         </a>
 
-        <a href="/blood-or-fur" class="hub-card">
-            <span class="hub-tag">SORTING & TRIVIA</span>
-            <h3>Blood or Fur & Quiz</h3>
-            <p>Discover whether you walk with vampires or run with wolves, then test your saga score.</p>
+        <a href="/quiz" class="hub-card reveal-on-scroll">
+            <div class="hub-card-top">
+                <span class="hub-tag">NORMAL &amp; HARDCORE • SHARE CARD</span>
+                <span class="hub-index">06</span>
+            </div>
+            <h3>Blood or Fur &amp; Quiz</h3>
+            <p>Challenge yourself across 6 or 12 saga questions, download your score card, and rate the archive.</p>
+            <span class="hub-cta">Start The Quiz →</span>
         </a>
     </div>
 
-    <div class="chapters-strip-head">
+    <div class="chapters-strip-head reveal-on-scroll">
         <span class="hero-kicker">THE FIVE CHAPTERS</span>
+        <h2 class="chapters-strip-title">From Rainy Forks to the Frozen Clearing</h2>
     </div>
 
     <div class="poster-strip-grid">
         {% for item in parts %}
-        <a href="/part/{{ item.slug }}" class="poster-strip-card" style="--part-accent: {{ item.color }};">
+        <a href="/part/{{ item.slug }}" class="poster-strip-card reveal-on-scroll" style="--part-accent: {{ item.color }};">
             <div class="poster-strip-frame">
-                <img src="/{{ item.image }}" alt="{{ item.title }}" class="poster-strip-img">
+                <img src="/{{ item.image }}" alt="{{ item.title }}" class="poster-strip-img" loading="lazy">
+                <span class="poster-hover-badge">Open Chapter →</span>
             </div>
             <div class="poster-strip-caption">
                 <span class="part-pill">{{ item.part_label }}</span>

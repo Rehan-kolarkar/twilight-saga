@@ -3,61 +3,83 @@
 
 {% block content %}
 <section class="section-wrap">
-    <div class="page-head">
+    <div class="page-head reveal-on-scroll">
+        <span class="hero-kicker">SAGA LORE CHALLENGE</span>
         <h1>Twilight Saga Quiz</h1>
-        <p>Answer all 6 questions across the saga and see your score.</p>
+        <p>Choose your difficulty, answer step-by-step with live feedback, and download your official score card.</p>
     </div>
 
-    <form id="saga-quiz-form" class="sorting-box">
-        <fieldset class="quiz-q">
-            <legend>1. (Twilight) Which town does Bella Swan move to at the start of the story?</legend>
-            <label><input type="radio" name="sq1" value="a" required> Forks, Washington</label>
-            <label><input type="radio" name="sq1" value="b"> Beacon Hills, California</label>
-            <label><input type="radio" name="sq1" value="c"> Mystic Falls, Virginia</label>
-        </fieldset>
+    <div id="quiz-app" class="sorting-box reveal-on-scroll">
+        <!-- Mode Selector -->
+        <div id="quiz-start-screen" class="quiz-start-screen">
+            <div class="field-group">
+                <label for="quiz-player-name">Your Name (for your Score Card)</label>
+                <input id="quiz-player-name" type="text" placeholder="Enter your name (optional)..." autocomplete="name">
+            </div>
 
-        <fieldset class="quiz-q">
-            <legend>2. (Twilight) What happens to the Cullens' skin in direct sunlight?</legend>
-            <label><input type="radio" name="sq2" value="a" required> It turns to ash</label>
-            <label><input type="radio" name="sq2" value="b"> It sparkles like diamonds</label>
-            <label><input type="radio" name="sq2" value="c"> It turns invisible</label>
-        </fieldset>
+            <div class="quiz-mode-grid">
+                <button type="button" class="mode-card" data-quiz-mode="normal">
+                    <span class="badge-amber">6 QUESTIONS</span>
+                    <h3>Normal Mode</h3>
+                    <p>Essential lore across all five films—from Forks to Volterra.</p>
+                    <span class="hub-cta">Start Normal →</span>
+                </button>
 
-        <fieldset class="quiz-q">
-            <legend>3. (New Moon) In which Italian city does Bella race to stop Edward from confronting the Volturi?</legend>
-            <label><input type="radio" name="sq3" value="a" required> Venice</label>
-            <label><input type="radio" name="sq3" value="b"> Volterra</label>
-            <label><input type="radio" name="sq3" value="c"> Florence</label>
-        </fieldset>
+                <button type="button" class="mode-card mode-hardcore" data-quiz-mode="hardcore">
+                    <span class="badge-amber">12 QUESTIONS</span>
+                    <h3>Hardcore Fan Mode</h3>
+                    <p>Deep lore, vampire gifts, dates, and Volturi trivia for true archivists.</p>
+                    <span class="hub-cta">Start Hardcore →</span>
+                </button>
+            </div>
+        </div>
 
-        <fieldset class="quiz-q">
-            <legend>4. (Eclipse) Who creates the army of newborn vampires in Seattle?</legend>
-            <label><input type="radio" name="sq4" value="a" required> Victoria</label>
-            <label><input type="radio" name="sq4" value="b"> Jane</label>
-            <label><input type="radio" name="sq4" value="c"> Rosalie</label>
-        </fieldset>
+        <!-- Step-by-Step Question Stage -->
+        <div id="quiz-stage" class="quiz-stage hidden">
+            <div class="quiz-progress-head">
+                <span id="quiz-step-label" class="badge-amber">QUESTION 1 / 6</span>
+                <span id="quiz-live-score" class="quiz-live-score">Score: 0</span>
+            </div>
+            <div class="quiz-progress-bar">
+                <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+            </div>
 
-        <fieldset class="quiz-q">
-            <legend>5. (Breaking Dawn – Part 1) Where do Edward and Bella spend their honeymoon?</legend>
-            <label><input type="radio" name="sq5" value="a" required> Isle Esme</label>
-            <label><input type="radio" name="sq5" value="b"> La Push</label>
-            <label><input type="radio" name="sq5" value="c"> Denali</label>
-        </fieldset>
+            <h2 id="quiz-question-text" class="quiz-question-text"></h2>
+            <div id="quiz-options-list" class="quiz-options-list"></div>
 
-        <fieldset class="quiz-q">
-            <legend>6. (Breaking Dawn – Part 2) What special gift does Bella have as a newborn vampire?</legend>
-            <label><input type="radio" name="sq6" value="a" required> Mind reading</label>
-            <label><input type="radio" name="sq6" value="b"> A mental shield</label>
-            <label><input type="radio" name="sq6" value="c"> Seeing the future</label>
-        </fieldset>
+            <p id="quiz-answer-feedback" class="quiz-answer-feedback hidden"></p>
 
-        <button type="submit" class="btn-crimson">Submit Quiz & View Score</button>
-    </form>
+            <div class="form-actions">
+                <button type="button" id="quiz-next-btn" class="btn-crimson hidden">Next Question →</button>
+            </div>
+        </div>
+    </div>
 
+    <!-- Final Score Card + Post-Quiz 5-Star Rating -->
     <div id="saga-quiz-result" class="sorting-result hidden" aria-live="polite">
+        <div class="result-crest" aria-hidden="true">✦</div>
         <span id="saga-score-badge" class="badge-amber"></span>
         <h2 id="saga-score-heading"></h2>
+        <p id="saga-score-rank" class="quiz-rank-label"></p>
         <p id="saga-score-note"></p>
+        <div class="result-actions">
+            <button type="button" id="download-quiz-card-btn" class="btn-crimson">Download Score Card (PNG)</button>
+            <button type="button" id="retake-quiz-btn" class="pager-btn compact-btn">Play Again / Switch Mode</button>
+            <a href="/blood-or-fur" class="pager-btn compact-btn">Try Blood or Fur →</a>
+        </div>
+
+        <!-- 5-Star Website Rating (Appears ONLY after completing the quiz) -->
+        <div class="post-quiz-rating">
+            <span class="hero-kicker">RATE THE ARCHIVE</span>
+            <h3 class="post-quiz-rating-title">How would you rate this Twilight Saga website?</h3>
+            <div class="star-rating-row" data-star-widget="quiz" role="radiogroup" aria-label="Rate this website 1 to 5 stars">
+                {% for s in range(1, 6) %}
+                <button type="button" class="star-btn" data-star="{{ s }}" aria-label="{{ s }} star{% if s > 1 %}s{% endif %}">★</button>
+                {% endfor %}
+            </div>
+            <p class="rating-status-msg" data-rating-status="quiz">Tap a star to leave your rating</p>
+            <p class="rating-community-avg" data-rating-avg></p>
+        </div>
     </div>
 </section>
 {% endblock %}

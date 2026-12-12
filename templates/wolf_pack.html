@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Quileute Wolf Pack | Twilight Saga Created by Rehan Kolarkar{% endblock %}
+
+{% block content %}
+<section class="section-wrap">
+    <div class="page-head reveal-on-scroll">
+        <span class="hero-kicker">LA PUSH • ANCIENT SPIRIT WARRIORS</span>
+        <h1 class="gothic-places-title">The Quileute Wolf Pack</h1>
+        <p>Guardians of the treaty line along the misty Pacific coast. Select any wolf to open their pack dossier and fur form.</p>
+    </div>
+
+    <div class="media-grid">
+        {% for wolf in wolves %}
+        <article class="cinematic-card wolf-card reveal-on-scroll">
+            <button
+                type="button"
+                class="cinematic-trigger"
+                data-dossier-type="portrait"
+                data-title="{{ wolf.name }}"
+                data-badge="{{ wolf.rank }} • {{ wolf.fur_color }}"
+                data-meta="{{ wolf.actor }}"
+                data-quote="{{ wolf.quote }}"
+                data-summary="{{ wolf.summary }}"
+                data-details="{{ wolf.details }}"
+                data-image="/{{ wolf.image }}"
+            >
+                <div class="img-frame portrait-frame">
+                    <img
+                        src="/{{ wolf.image }}"
+                        alt="{{ wolf.name }} — {{ wolf.fur_color }}"
+                        class="cinematic-img char-portrait-img"
+                        data-initials="{{ wolf.name[:1] }}"
+                        loading="lazy"
+                    >
+                    <span class="card-hover-pill">View Wolf Dossier →</span>
+                </div>
+                <div class="card-caption">
+                    <span class="card-group-tag">{{ wolf.rank }}</span>
+                    <h3>{{ wolf.name }}</h3>
+                    <p>{{ wolf.fur_color }}</p>
+                </div>
+            </button>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

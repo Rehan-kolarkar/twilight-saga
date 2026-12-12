@@ -3,16 +3,19 @@
 
 {% block content %}
 <section class="section-wrap">
-    <div class="page-head">
+    <div class="page-head reveal-on-scroll">
+        <span class="hero-kicker">FORKS • LA PUSH • VOLTERRA • ISLE ESME • SNOWFIELD</span>
         <h1 class="gothic-places-title">Iconic Places</h1>
+        <p>Select any of the 8 iconic locations to step inside its history, atmosphere, and role in the saga.</p>
     </div>
 
     <div class="media-grid places-grid">
         {% for place in places %}
-        <div class="cinematic-card">
+        <article class="cinematic-card reveal-on-scroll">
             <button
                 type="button"
                 class="cinematic-trigger"
+                data-dossier-type="landscape"
                 data-title="{{ place.name }}"
                 data-badge="{{ place.tag }}"
                 data-meta="{{ place.region }}"
@@ -22,35 +25,23 @@
                 data-image="/{{ place.image }}"
             >
                 <div class="img-frame place-frame">
-                    <img src="/{{ place.image }}" alt="{{ place.name }}" class="cinematic-img">
+                    <img
+                        src="/{{ place.image }}"
+                        alt="{{ place.name }}"
+                        class="cinematic-img char-portrait-img"
+                        data-initials="{{ place.name[:1] }}"
+                        loading="lazy"
+                    >
+                    <span class="card-hover-pill">Explore Location →</span>
+                </div>
+                <div class="card-caption">
+                    <span class="card-group-tag">{{ place.tag }}</span>
+                    <h3>{{ place.name }}</h3>
+                    <p>{{ place.region }}</p>
                 </div>
             </button>
-            <div class="card-caption">
-                <h3>{{ place.name }}</h3>
-                <p>{{ place.region }}</p>
-            </div>
-        </div>
+        </article>
         {% endfor %}
-    </div>
-</section>
-{% endblock %}
-
-{% block bottom_dossier %}
-<section id="bottom-cinematic-dossier" class="bottom-dossier" aria-live="polite">
-    <div class="dossier-inner">
-        <div id="dossier-active" class="dossier-active hidden">
-            <div class="dossier-media">
-                <img id="dossier-image" src="" alt="">
-            </div>
-            <div class="dossier-info">
-                <span id="dossier-badge" class="badge-amber"></span>
-                <h2 id="dossier-title"></h2>
-                <p id="dossier-meta" class="dossier-meta"></p>
-                <blockquote id="dossier-quote" class="dossier-quote"></blockquote>
-                <p id="dossier-summary" class="dossier-summary"></p>
-                <p id="dossier-details" class="dossier-details"></p>
-            </div>
-        </div>
     </div>
 </section>
 {% endblock %}

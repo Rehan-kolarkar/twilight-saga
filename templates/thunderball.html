@@ -2,21 +2,50 @@
 {% block title %}Thunderball | Twilight Saga Created by Rehan Kolarkar{% endblock %}
 
 {% block content %}
-<section class="thunderball-cinema-wrap">
-    <div class="page-head">
+<section class="section-wrap thunderball-cinema-wrap">
+    <div class="page-head reveal-on-scroll">
+        <span class="hero-kicker">ICONIC SCENE • TWILIGHT (2008)</span>
         <h1 class="gothic-places-title">Thunderball</h1>
-        <p>When thunder rolls over the clearing, the Cullens take the field at vampire speed.</p>
+        <p>When thunder rolls over the Olympic clearing, the Cullens take the field at vampire speed.</p>
     </div>
 
-    <div class="thunderball-full-stage">
-        <div class="video-full-frame">
-            <video id="thunderball-video" controls playsinline preload="metadata" class="clip-video-full">
+    <div class="thunderball-theater reveal-on-scroll">
+        <div class="portrait-video-stage">
+            <video id="thunderball-video" controls playsinline preload="metadata" class="portrait-clip-video">
                 <source src="{{ url_for('static', filename='video/thunderball-clip.mp4') }}" type="video/mp4">
+                Your browser does not support HTML5 video.
             </video>
         </div>
-        <p class="thunderball-note">
-            Every crack of the bat echoes like thunder—hidden inside the storm.
-        </p>
+
+        <aside class="thunderball-lore">
+            <span class="badge-amber">STORM CLEARING MATCH</span>
+            <h2>Why Vampires Only Play in a Storm</h2>
+            <p>
+                With superhuman strength and speed, every crack of a Cullen bat echoes like a thunderclap.
+                Only a Pacific Northwest lightning storm can mask the sound from the human world.
+            </p>
+
+            <div class="thunderball-facts">
+                <div class="meta-box">
+                    <span class="meta-label">Soundtrack</span>
+                    <span class="meta-value">Supermassive Black Hole — Muse</span>
+                </div>
+                <div class="meta-box">
+                    <span class="meta-label">Location</span>
+                    <span class="meta-value">Olympic Peninsula Clearing</span>
+                </div>
+                <div class="meta-box">
+                    <span class="meta-label">Audio Note</span>
+                    <span class="meta-value">Background music pauses automatically while playing</span>
+                </div>
+            </div>
+
+            <blockquote class="dossier-quote">
+                “It’s the American pastime—plus there’s a thunderstorm coming.”
+            </blockquote>
+
+            <a href="/part/twilight" class="pager-btn compact-btn">Explore Chapter I: Twilight →</a>
+        </aside>
     </div>
 </section>
 {% endblock %}

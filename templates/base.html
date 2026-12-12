@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Twilight Saga Created by Rehan Kolarkar</title>
+    <title>{% block title %}Twilight Saga Created by Rehan Kolarkar{% endblock %}</title>
     <meta name="google-site-verification" content="9t31gNEEpiqyYh_56WTtC4aBvib9oWgo_cSp9zP3Dms" />
-    <meta name="description" content="Twilight Saga Created by Rehan Kolarkar — explore each part of The Twilight Saga, characters, iconic places, Thunderball, the Blood or Fur sorting quiz, and the Saga quiz.">
-    <meta name="keywords" content="Twilight Saga Created by Rehan Kolarkar, Twilight Saga, Forks, Volterra, Thunderball, Vampire or Wolf Quiz, Twilight Quiz">
+    <meta name="description" content="Twilight Saga Created by Rehan Kolarkar — explore each part of The Twilight Saga, characters, the Quileute Wolf Pack, iconic places, Thunderball, the Blood or Fur sorting quiz, and the Saga quiz.">
+    <meta name="keywords" content="Twilight Saga Created by Rehan Kolarkar, Twilight Saga, Forks, Volterra, Quileute Wolf Pack, Thunderball, Vampire or Wolf Quiz, Twilight Quiz">
     <meta name="author" content="Rehan Kolarkar">
     <link rel="canonical" href="https://twilight-saga.onrender.com{{ request.path }}">
     <link rel="icon" href="data:,">
@@ -27,13 +27,16 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='8.0') }}">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
 
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <canvas id="weather-canvas" class="weather-canvas" aria-hidden="true"></canvas>
     <div class="ambient-mist" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
 
     <!-- Full-Screen Forest Entry Gate -->
     <div id="entry-gate" class="entry-gate" style="--hero-img: url('/static/images/forest-hero.jpg');">
@@ -41,7 +44,10 @@
             <span class="gate-kicker">WELCOME TO THE</span>
             <h1 class="gate-stacked-title">TWILIGHT<br>SAGA</h1>
             <p class="gate-cinema-sub">A journey through rainy Forks, ancient covens, and choices that shape eternity.</p>
-            <button id="enter-site-btn" type="button" class="gate-outline-btn">Explore Twilight Saga</button>
+            <div class="gate-actions">
+                <button id="enter-site-btn" type="button" class="gate-outline-btn">Explore Twilight Saga</button>
+                <span class="gate-audio-hint">Enables atmospheric soundtrack &amp; Forks rain</span>
+            </div>
         </div>
     </div>
 
@@ -50,27 +56,160 @@
     </audio>
 
     <header class="top-nav">
-        <a href="/" class="brand">TWILIGHT<span>SAGA</span></a>
-        <nav class="nav-links" aria-label="Primary Routers">
-            {% for p in nav_parts %}
-            <a href="/part/{{ p.slug }}" class="part-nav-link {% if request.path == '/part/' + p.slug %}active{% endif %}" style="--part-accent: {{ p.color }};">{{ p.nav_label }}</a>
-            {% endfor %}
-            <a href="/characters" class="{% if request.path.startswith('/characters') %}active{% endif %}">Characters</a>
-            <a href="/places" class="{% if request.path.startswith('/places') %}active{% endif %}">Places</a>
-            <a href="/thunderball" class="{% if request.path.startswith('/thunderball') %}active{% endif %}">Thunderball</a>
-            <a href="/blood-or-fur" class="{% if request.path.startswith('/blood-or-fur') %}active{% endif %}">Blood or Fur</a>
-            <a href="/quiz" class="{% if request.path.startswith('/quiz') %}active{% endif %}">Quiz</a>
-        </nav>
-        <button id="music-toggle-btn" type="button" class="music-pill">Music ON</button>
+        <div class="top-nav-inner">
+            <a href="/" class="brand">TWILIGHT<span>SAGA</span></a>
+
+            <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
+                <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">Home</a>
+
+                <div class="nav-dropdown" id="chapters-dropdown">
+                    <button
+                        type="button"
+                        id="chapters-toggle"
+                        class="nav-item dropdown-toggle {% if request.path.startswith('/part/') or request.path == '/saga' or request.path == '/timeline' %}active{% endif %}"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                    >
+                        Chapters <span class="chevron" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="dropdown-menu" id="chapters-menu" role="menu">
+                        {% for p in nav_parts %}
+                        <a
+                            href="/part/{{ p.slug }}"
+                            role="menuitem"
+                            class="dropdown-link {% if request.path == '/part/' + p.slug %}active{% endif %}"
+                            style="--part-accent: {{ p.color }};"
+                        >
+                            <span class="dropdown-dot" aria-hidden="true"></span>
+                            <span class="dropdown-text">
+                                <strong>{{ p.nav_label }}</strong>
+                                <small>{{ p.part_label }}</small>
+                            </span>
+                        </a>
+                        {% endfor %}
+                        <a href="/timeline" role="menuitem" class="dropdown-link dropdown-all {% if request.path == '/timeline' %}active{% endif %}">
+                            Forks → Volterra Timeline →
+                        </a>
+                        <a href="/saga" role="menuitem" class="dropdown-link dropdown-all {% if request.path == '/saga' %}active{% endif %}">
+                            View All Five Chapters →
+                        </a>
+                    </div>
+                </div>
+
+                <a href="/characters" class="nav-item {% if request.path.startswith('/characters') %}active{% endif %}">Characters</a>
+                <a href="/wolf-pack" class="nav-item {% if request.path.startswith('/wolf-pack') or request.path.startswith('/quileute-pack') %}active{% endif %}">Wolf Pack</a>
+                <a href="/places" class="nav-item {% if request.path.startswith('/places') %}active{% endif %}">Places</a>
+                <a href="/thunderball" class="nav-item {% if request.path.startswith('/thunderball') %}active{% endif %}">Thunderball</a>
+                <a href="/blood-or-fur" class="nav-item {% if request.path.startswith('/blood-or-fur') or request.path.startswith('/blood_or_fur') %}active{% endif %}">Blood or Fur</a>
+                <a href="/quiz" class="nav-item {% if request.path.startswith('/quiz') %}active{% endif %}">Quiz</a>
+            </nav>
+
+            <div class="nav-controls">
+                <button id="weather-toggle-btn" type="button" class="control-pill" title="Switch atmosphere (Rain / Snow / Mist / Clear)">
+                    <span id="weather-icon" aria-hidden="true">🌧</span>
+                    <span id="weather-label">Rain</span>
+                </button>
+
+                <div class="audio-control-wrap" id="audio-control-wrap">
+                    <button id="music-toggle-btn" type="button" class="music-pill" aria-pressed="false">
+                        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="music-label">Music OFF</span>
+                    </button>
+                    <div class="audio-popover" id="audio-popover">
+                        <span class="audio-popover-title">Twilight Saga Theme</span>
+                        <label class="volume-row">
+                            <span>Volume</span>
+                            <input id="music-volume-slider" type="range" min="0" max="100" value="50" aria-label="Music volume">
+                        </label>
+                    </div>
+                </div>
+
+                <button id="nav-hamburger" type="button" class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
     </header>
 
     <main class="page-main">
         {% block content %}{% endblock %}
-
-        {% block bottom_dossier %}{% endblock %}
     </main>
 
-    <script src="{{ url_for('static', filename='js/cinematic.js') }}"></script>
+    <!-- Global Cinematic Dossier Modal (Characters, Wolf Pack & Places) -->
+    <div id="dossier-modal" class="dossier-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+        <div class="dossier-backdrop" data-close-modal></div>
+        <div class="dossier-dialog">
+            <button type="button" class="dossier-close" id="dossier-close-btn" aria-label="Close dossier">✕</button>
+            <div class="dossier-modal-grid">
+                <div id="dossier-media-slot" class="dossier-media"></div>
+                <div class="dossier-info">
+                    <span id="dossier-badge" class="badge-amber"></span>
+                    <h2 id="dossier-title"></h2>
+                    <p id="dossier-meta" class="dossier-meta"></p>
+                    <blockquote id="dossier-quote" class="dossier-quote"></blockquote>
+                    <p id="dossier-summary" class="dossier-summary"></p>
+                    <p id="dossier-details" class="dossier-details"></p>
+                    <div class="dossier-nav-row">
+                        <button type="button" id="dossier-prev-btn" class="dossier-nav-btn">← Previous</button>
+                        <span id="dossier-counter" class="dossier-counter"></span>
+                        <button type="button" id="dossier-next-btn" class="dossier-nav-btn">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Before-Exit 5-Star Rating Modal (Shows once before leaving if not yet rated) -->
+    <div id="exit-rating-modal" class="dossier-modal hidden" role="dialog" aria-modal="true" aria-labelledby="exit-rating-title">
+        <div class="dossier-backdrop" data-close-exit-rating></div>
+        <div class="dossier-dialog exit-rating-dialog">
+            <button type="button" class="dossier-close" id="exit-rating-close" aria-label="Close rating popup">✕</button>
+            <span class="hero-kicker">BEFORE YOU LEAVE FORKS</span>
+            <h2 id="exit-rating-title" class="rating-title">Enjoyed the Twilight Saga Archive?</h2>
+            <p class="rating-sub">Leave a quick 5-star rating before you go.</p>
+            <div class="star-rating-row" data-star-widget="exit" role="radiogroup" aria-label="Rate this website 1 to 5 stars">
+                {% for s in range(1, 6) %}
+                <button type="button" class="star-btn" data-star="{{ s }}" aria-label="{{ s }} star{% if s > 1 %}s{% endif %}">★</button>
+                {% endfor %}
+            </div>
+            <p class="rating-status-msg" data-rating-status="exit">Tap a star to rate</p>
+            <p class="rating-community-avg" data-rating-avg></p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand-col">
+                <a href="/" class="brand footer-brand">TWILIGHT<span>SAGA</span></a>
+                <p class="footer-tagline">Forks, Washington • Olympic Coven • Quileute Pack • Volturi</p>
+            </div>
+
+            <div class="footer-links-col">
+                <div class="footer-group">
+                    <span class="footer-heading">Chapters</span>
+                    {% for p in nav_parts %}
+                    <a href="/part/{{ p.slug }}">{{ p.nav_label }}</a>
+                    {% endfor %}
+                </div>
+                <div class="footer-group">
+                    <span class="footer-heading">Explore</span>
+                    <a href="/saga">All Parts</a>
+                    <a href="/timeline">Saga Timeline</a>
+                    <a href="/characters">Characters</a>
+                    <a href="/wolf-pack">Quileute Wolf Pack</a>
+                    <a href="/places">Iconic Places</a>
+                    <a href="/thunderball">Thunderball</a>
+                    <a href="/blood-or-fur">Blood or Fur</a>
+                    <a href="/quiz">Saga Quiz</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Twilight Saga Created by <strong>Rehan Kolarkar</strong></p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/cinematic.js', v='8.0') }}"></script>
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>
