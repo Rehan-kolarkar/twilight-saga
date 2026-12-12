@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Thunderball | Twilight Saga Created by Rehan Kolarkar{% endblock %}
+
+{% block content %}
+<section class="thunderball-cinema-wrap">
+    <div class="page-head">
+        <h1 class="gothic-places-title">Thunderball</h1>
+        <p>When thunder rolls over the clearing, the Cullens take the field at vampire speed.</p>
+    </div>
+
+    <div class="thunderball-full-stage">
+        <div class="video-full-frame">
+            <video id="thunderball-video" controls playsinline preload="metadata" class="clip-video-full">
+                <source src="{{ url_for('static', filename='video/thunderball-clip.mp4') }}" type="video/mp4">
+            </video>
+        </div>
+        <p class="thunderball-note">
+            Every crack of the bat echoes like thunder—hidden inside the storm.
+        </p>
+    </div>
+</section>
+{% endblock %}

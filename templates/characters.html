@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Characters | Twilight Saga Created by Rehan Kolarkar{% endblock %}
+
+{% block content %}
+<section class="section-wrap">
+    <div class="page-head">
+        <h1>Characters</h1>
+    </div>
+
+    <div class="media-grid">
+        {% for char in characters %}
+        <div class="cinematic-card">
+            <button
+                type="button"
+                class="cinematic-trigger"
+                data-title="{{ char.name }}"
+                data-badge="{{ char.group_label }} • {{ char.gift }}"
+                data-meta="{{ char.actor }}"
+                data-quote="{{ char.quote }}"
+                data-summary="{{ char.summary }}"
+                data-details="{{ char.details }}"
+                data-image="/{{ char.image }}"
+            >
+                <div class="img-frame portrait-frame">
+                    <img src="/{{ char.image }}" alt="{{ char.name }}" class="cinematic-img">
+                </div>
+            </button>
+            <div class="card-caption">
+                <h3>{{ char.name }}</h3>
+                <p>{{ char.gift }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block bottom_dossier %}
+<section id="bottom-cinematic-dossier" class="bottom-dossier" aria-live="polite">
+    <div class="dossier-inner">
+        <div id="dossier-active" class="dossier-active hidden">
+            <div class="dossier-media">
+                <img id="dossier-image" src="" alt="">
+            </div>
+            <div class="dossier-info">
+                <span id="dossier-badge" class="badge-amber"></span>
+                <h2 id="dossier-title"></h2>
+                <p id="dossier-meta" class="dossier-meta"></p>
+                <blockquote id="dossier-quote" class="dossier-quote"></blockquote>
+                <p id="dossier-summary" class="dossier-summary"></p>
+                <p id="dossier-details" class="dossier-details"></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

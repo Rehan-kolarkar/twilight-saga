@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}All Twilight Parts & Story | Twilight Saga Created by Rehan Kolarkar{% endblock %}
+
+{% block content %}
+<section class="section-wrap">
+    <div class="page-head">
+        <h1>All Twilight Saga Parts</h1>
+        <p>Follow Bella Swan's journey across all five films in the saga.</p>
+    </div>
+
+    <div class="saga-list">
+        {% for item in parts %}
+        <article class="saga-row" style="--part-accent: {{ item.color }};">
+            <div class="saga-poster-box">
+                <img src="/{{ item.image }}" alt="{{ item.title }} poster" class="saga-poster">
+            </div>
+            <div class="saga-story-box">
+                <span class="part-pill">{{ item.part_label }}</span>
+                <h2 class="part-movie-title">{{ item.title }}</h2>
+                <p class="part-tagline">“{{ item.tagline }}”</p>
+                <p class="saga-story">{{ item.short_story }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

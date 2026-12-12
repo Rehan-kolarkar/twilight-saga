@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Blood or Fur | Twilight Saga Created by Rehan Kolarkar{% endblock %}
+
+{% block content %}
+<section class="section-wrap">
+    <div class="page-head">
+        <h1>Blood or Fur</h1>
+        <p>Enter your name and answer three questions to be sorted into Vampire or Wolf.</p>
+    </div>
+
+    <form id="sorting-quiz-form" class="sorting-box">
+        <div class="field-group">
+            <label for="sorter-name">Your Name</label>
+            <input id="sorter-name" name="sorter_name" type="text" placeholder="Enter your name..." required>
+        </div>
+
+        <fieldset class="quiz-q">
+            <legend>1. Where do you feel most at home?</legend>
+            <label><input type="radio" name="q1" value="vampire" required> High among quiet glass-and-timber trees above the fog</label>
+            <label><input type="radio" name="q1" value="wolf"> Running wild along storm-swept beaches and forest trails</label>
+        </fieldset>
+
+        <fieldset class="quiz-q">
+            <legend>2. What drives you most in a crisis?</legend>
+            <label><input type="radio" name="q2" value="vampire" required> Calm strategy, patience, and timeless loyalty</label>
+            <label><input type="radio" name="q2" value="wolf"> Fierce instinct, heat, and protecting your pack at all costs</label>
+        </fieldset>
+
+        <fieldset class="quiz-q">
+            <legend>3. Which power calls to you?</legend>
+            <label><input type="radio" name="q3" value="vampire" required> Immortal speed, crystal stillness, or a psychic gift</label>
+            <label><input type="radio" name="q3" value="wolf"> Shifting into a giant wolf with shared pack telepathy</label>
+        </fieldset>
+
+        <button type="submit" class="btn-crimson">Reveal My Nature</button>
+    </form>
+
+    <div id="sorting-result" class="sorting-result hidden" aria-live="polite">
+        <span id="result-badge" class="badge-amber"></span>
+        <h2 id="result-heading"></h2>
+        <p id="result-description"></p>
+    </div>
+</section>
+{% endblock %}

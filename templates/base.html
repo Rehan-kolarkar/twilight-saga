@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilight Saga Created by Rehan Kolarkar</title>
+    <!-- Paste your Google Search Console verification meta tag on the line below once you get it -->
+    <meta name="description" content="Twilight Saga Created by Rehan Kolarkar — explore each part of The Twilight Saga, characters, iconic places, Thunderball, the Blood or Fur sorting quiz, and the Saga quiz.">
+    <meta name="keywords" content="Twilight Saga Created by Rehan Kolarkar, Twilight Saga, Forks, Volterra, Thunderball, Vampire or Wolf Quiz, Twilight Quiz">
+    <meta name="author" content="Rehan Kolarkar">
+    <link rel="canonical" href="https://rehankolarkar.onrender.com{{ request.path }}">
+    <link rel="icon" href="data:,">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Twilight Saga Created by Rehan Kolarkar",
+      "url": "https://rehankolarkar.onrender.com/",
+      "author": {
+        "@type": "Person",
+        "name": "Rehan Kolarkar"
+      },
+      "description": "Twilight Saga Created by Rehan Kolarkar"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <div class="ambient-mist" aria-hidden="true"></div>
+
+    <!-- Full-Screen Forest Entry Gate -->
+    <div id="entry-gate" class="entry-gate" style="--hero-img: url('/static/images/forest-hero.jpg');">
+        <div class="gate-cinema-layout">
+            <span class="gate-kicker">WELCOME TO THE</span>
+            <h1 class="gate-stacked-title">TWILIGHT<br>SAGA</h1>
+            <p class="gate-cinema-sub">A journey through rainy Forks, ancient covens, and choices that shape eternity.</p>
+            <button id="enter-site-btn" type="button" class="gate-outline-btn">Explore Twilight Saga</button>
+        </div>
+    </div>
+
+    <audio id="title-track" loop preload="auto">
+        <source src="{{ url_for('static', filename='audio/title-track.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <header class="top-nav">
+        <a href="/" class="brand">TWILIGHT<span>SAGA</span></a>
+        <nav class="nav-links" aria-label="Primary Routers">
+            {% for p in nav_parts %}
+            <a href="/part/{{ p.slug }}" class="part-nav-link {% if request.path == '/part/' + p.slug %}active{% endif %}" style="--part-accent: {{ p.color }};">{{ p.nav_label }}</a>
+            {% endfor %}
+            <a href="/characters" class="{% if request.path.startswith('/characters') %}active{% endif %}">Characters</a>
+            <a href="/places" class="{% if request.path.startswith('/places') %}active{% endif %}">Places</a>
+            <a href="/thunderball" class="{% if request.path.startswith('/thunderball') %}active{% endif %}">Thunderball</a>
+            <a href="/blood-or-fur" class="{% if request.path.startswith('/blood-or-fur') %}active{% endif %}">Blood or Fur</a>
+            <a href="/quiz" class="{% if request.path.startswith('/quiz') %}active{% endif %}">Quiz</a>
+        </nav>
+        <button id="music-toggle-btn" type="button" class="music-pill">Music ON</button>
+    </header>
+
+    <main class="page-main">
+        {% block content %}{% endblock %}
+
+        {% block bottom_dossier %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/cinematic.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

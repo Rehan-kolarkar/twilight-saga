@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ part.title }} | Twilight Saga Created by Rehan Kolarkar{% endblock %}
+
+{% block content %}
+<section class="section-wrap">
+    <article class="single-part-cinema" style="--part-accent: {{ part.color }};">
+        <div class="single-part-poster">
+            <img src="/{{ part.image }}" alt="{{ part.title }}">
+        </div>
+        <div class="single-part-body">
+            <span class="part-pill">{{ part.part_label }}</span>
+            <h1 class="part-movie-title">{{ part.title }}</h1>
+            <p class="part-tagline">“{{ part.tagline }}”</p>
+            <p class="saga-story">{{ part.short_story }}</p>
+        </div>
+    </article>
+</section>
+{% endblock %}

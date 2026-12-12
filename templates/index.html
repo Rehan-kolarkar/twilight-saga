@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Twilight Saga Created by Rehan Kolarkar{% endblock %}
+
+{% block content %}
+<section class="cinema-hero" style="--hero-img: url('/{{ hero_image }}');">
+    <div class="cinema-hero-overlay">
+        <span class="hero-kicker">WELCOME TO THE</span>
+        <h1 class="cinema-display-title cinema-motion-title">TWILIGHT<br>SAGA</h1>
+        <p class="hero-pillars">SHADOW   •   FATE   •   ETERNITY</p>
+        <p class="cinema-display-sub">
+            A journey through the mist of Forks, into ancient vampire covens and the Quileute coastline where loyalty and choice define everything.
+        </p>
+        <div class="hero-actions">
+            <a href="#explore-saga" class="gate-outline-btn">Explore Below</a>
+        </div>
+    </div>
+</section>
+
+<section id="explore-saga" class="section-wrap">
+    <div class="page-head">
+        <span class="hero-kicker">ENTER THE ARCHIVE</span>
+        <h2>Explore The Saga</h2>
+        <p>Step into the world of Forks, meet the covens and pack, or test your instincts.</p>
+    </div>
+
+    <div class="hub-grid">
+        <a href="/characters" class="hub-card">
+            <span class="hub-tag">OLYMPIC COVEN • PACK • VOLTURI</span>
+            <h3>Characters</h3>
+            <p>Explore Edward, Bella, Jacob, Alice, Carlisle, and Aro with full character dossiers.</p>
+        </a>
+
+        <a href="/places" class="hub-card">
+            <span class="hub-tag">FORKS • LA PUSH • VOLTERRA</span>
+            <h3>Iconic Places</h3>
+            <p>Visit the rain-soaked forests, treaty beaches, Cullen sanctuary, and ancient Italian halls.</p>
+        </a>
+
+        <a href="/thunderball" class="hub-card">
+            <span class="hub-tag">STORM CLEARING MATCH</span>
+            <h3>Thunderball</h3>
+            <p>Watch the Cullens take the field at vampire speed under rolling thunder.</p>
+        </a>
+
+        <a href="/blood-or-fur" class="hub-card">
+            <span class="hub-tag">SORTING & TRIVIA</span>
+            <h3>Blood or Fur & Quiz</h3>
+            <p>Discover whether you walk with vampires or run with wolves, then test your saga score.</p>
+        </a>
+    </div>
+
+    <div class="chapters-strip-head">
+        <span class="hero-kicker">THE FIVE CHAPTERS</span>
+    </div>
+
+    <div class="poster-strip-grid">
+        {% for item in parts %}
+        <a href="/part/{{ item.slug }}" class="poster-strip-card" style="--part-accent: {{ item.color }};">
+            <div class="poster-strip-frame">
+                <img src="/{{ item.image }}" alt="{{ item.title }}" class="poster-strip-img">
+            </div>
+            <div class="poster-strip-caption">
+                <span class="part-pill">{{ item.part_label }}</span>
+                <h3>{{ item.nav_label }}</h3>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
