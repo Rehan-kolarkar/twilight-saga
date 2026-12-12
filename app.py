@@ -3,6 +3,7 @@ from flask import Flask, render_template, redirect, url_for, Response, abort
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-in-production")
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 31536000
 
 HERO_IMAGE = "static/images/forest-hero.jpg"
 
