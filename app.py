@@ -288,7 +288,7 @@ def quiz():
 
 @app.route("/sitemap.xml")
 def sitemap():
-    base_url = "https://rehankolarkar.onrender.com"
+    base_url = "https://twilight-saga.onrender.com"
     routes = ["", "/saga", "/characters", "/places", "/thunderball", "/blood-or-fur", "/quiz"] + [
         f"/part/{k}" for k in SAGA_PARTS
     ]
